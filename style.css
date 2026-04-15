@@ -1,0 +1,132 @@
+/* ========================
+   Base & Layout
+======================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(135deg, #eef2ff 0%, #ffffff 50%, #f5f3ff 100%);
+    background-attachment: fixed;
+}
+
+/* ========================
+   Scroll Animation
+======================== */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(32px);
+}
+
+.animate-on-scroll.visible {
+    animation: fade-slide-in 0.7s ease-out forwards;
+}
+
+@keyframes fade-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(32px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================
+   Gradient Blobs
+======================== */
+.gradient-blob {
+    position: absolute;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    filter: blur(48px);
+    opacity: 0.35;
+    animation: blob-float 6s ease-in-out infinite;
+}
+
+.gradient-blob-2 {
+    animation-delay: 2s;
+}
+
+@keyframes blob-float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(30px, -50px) scale(1.1); }
+    66%       { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+/* ========================
+   Navigation
+======================== */
+nav {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* ========================
+   Mobile Menu
+======================== */
+.mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.mobile-menu.active {
+    max-height: 400px;
+}
+
+/* ========================
+   Smooth Transitions
+======================== */
+a, button {
+    transition: all 0.3s ease;
+}
+
+/* ========================
+   Skill Pills - Hover Glow
+======================== */
+.skill-pill:hover {
+    box-shadow: 0 0 0 2px #818cf8;
+    color: #4f46e5;
+    border-color: #818cf8;
+}
+
+/* ========================
+   Project Card
+======================== */
+.project-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -8px rgba(99, 102, 241, 0.2);
+}
+
+/* ========================
+   Section Backgrounds (Light)
+======================== */
+.section-alt {
+    background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+}
+
+/* ========================
+   Gradient Text
+======================== */
+.gradient-text {
+    background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========================
+   Dark Mode Overrides
+======================== */
+.dark body {
+    background: linear-gradient(135deg, #0f172a 0%, #111827 50%, #1e1b4b 100%);
+}
+
+.dark .section-alt {
+    background: rgba(30, 27, 75, 0.4);
+}
